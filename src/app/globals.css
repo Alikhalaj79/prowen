@@ -76,44 +76,6 @@ p {
   margin: 12px auto 30px auto;
 }
 
-/* ---------- services ---------- */
-
-.service {
-  border: 1px solid #333;
-  background: #111;
-  padding: 20px;
-  margin-bottom: 14px;
-  border-radius: 10px;
-}
-
-.service-num {
-  font-size: 30px;
-  color: #ff6600;
-  font-weight: bold;
-}
-
-.service h2 {
-  font-size: 16px;
-  text-transform: uppercase;
-  margin: 6px 0;
-}
-
-.service p {
-  font-size: 12px;
-}
-
-.service img {
-  display: block;
-  margin: 10px 0;
-}
-
-.service-more {
-  font-size: 10px;
-  color: #444;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
 /* ---------- paperwork ---------- */
 
 .paperwork-row {
@@ -539,11 +501,6 @@ p {
 
   .section-sub {
     width: 320px;
-  }
-
-  .service {
-    margin-left: 10px;
-    margin-right: 10px;
   }
 
   .paperwork-item {
