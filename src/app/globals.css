@@ -178,50 +178,6 @@ p {
   margin-top: 60px;
 }
 
-/* ---------- dashboard ---------- */
-
-.dashboard {
-  background: #fff;
-  color: #000;
-  padding: 20px;
-  min-height: 100vh;
-  font-size: 13px;
-}
-
-.dashboard a {
-  color: blue;
-}
-
-.dashboard-title {
-  font-size: 24px;
-  margin: 10px 0;
-}
-
-.dashboard-box {
-  border: 1px solid #ccc;
-  padding: 10px;
-  margin-bottom: 10px;
-}
-
-.dashboard input,
-.dashboard textarea {
-  width: 400px;
-  margin: 4px 0;
-}
-
-.dashboard-btn {
-  display: inline-block;
-  background: #ddd;
-  padding: 2px 10px;
-  margin-left: 6px;
-  cursor: pointer;
-  border: 1px solid #999;
-}
-
-.dashboard-row {
-  margin: 4px 0;
-}
-
 /* ---------- mobile ---------- */
 
 @media (max-width: 882px) {
@@ -256,8 +212,4 @@ p {
     width: 100%;
   }
 
-  .dashboard input,
-  .dashboard textarea {
-    width: 200px;
-  }
 }

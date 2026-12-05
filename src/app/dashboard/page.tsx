@@ -2,94 +2,287 @@
 
 import axios from "axios";
 import { useEffect, useState } from "react";
+import "./dashboard.css";
+
+type DashboardLocale = "en" | "de" | "ar";
+type EventStatus = "upcoming" | "live" | "completed";
+
+type DashboardEvent = {
+  id: number;
+  slug: string;
+  status: EventStatus;
+  title: string;
+};
+
+type Notice = {
+  type: "success" | "error";
+  text: string;
+};
+
+function getErrorMessage(error: unknown) {
+  if (axios.isAxiosError<{ error?: string }>(error)) {
+    return error.response?.data?.error || error.message;
+  }
+  if (error instanceof Error) {
+    return error.message;
+  }
+  return "Something went wrong. Please try again.";
+}
 
 export default function Dashboard() {
-  const [locale, setLocale] = useState("en");
+  const [locale, setLocale] = useState<DashboardLocale>("en");
   const [title, setTitle] = useState("");
   const [subtitle, setSubtitle] = useState("");
-  const [events, setEvents] = useState<any>([]);
+  const [events, setEvents] = useState<DashboardEvent[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [savingKey, setSavingKey] = useState<string | null>(null);
+  const [notice, setNotice] = useState<Notice | null>(null);
 
   useEffect(() => {
     document.title = "Dashboard";
-    axios.get("/api/content?locale=" + locale).then((res) => {
-      setTitle(res.data.data[locale]["hero.title"]);
-      setSubtitle(res.data.data[locale]["hero.subtitle"]);
-    });
-    axios.get("/api/events?locale=" + locale + "&status=all").then((res) => {
-      setEvents(res.data.data);
-    });
+    let active = true;
+    setIsLoading(true);
+    setNotice(null);
+
+    Promise.all([
+      axios.get<{ success: boolean; data: Record<string, Record<string, string>> }>(
+        "/api/content?locale=" + locale
+      ),
+      axios.get<{ success: boolean; data: DashboardEvent[] }>(
+        "/api/events?locale=" + locale + "&status=all"
+      ),
+    ])
+      .then(([contentResponse, eventsResponse]) => {
+        if (!contentResponse.data.success || !eventsResponse.data.success) {
+          throw new Error("Unable to load dashboard data.");
+        }
+
+        if (!active) {
+          return;
+        }
+
+        const localizedContent = contentResponse.data.data[locale];
+        setTitle(localizedContent["hero.title"]);
+        setSubtitle(localizedContent["hero.subtitle"]);
+        setEvents(eventsResponse.data.data);
+      })
+      .catch((error: unknown) => {
+        if (active) {
+          setNotice({ type: "error", text: getErrorMessage(error) });
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setIsLoading(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
   }, [locale]);
 
-  function saveText(key: string, value: string) {
-    axios.put("/api/content", { key: key, locale: locale, value: value }).then(() => {
-      alert("Saved!");
-      window.location.reload();
-    });
+  async function saveText(key: "hero.title" | "hero.subtitle", value: string) {
+    setSavingKey(key);
+    setNotice(null);
+
+    try {
+      const response = await axios.put<{ success: boolean; error?: string }>("/api/content", {
+        key,
+        locale,
+        value,
+      });
+      if (!response.data.success) {
+        throw new Error(response.data.error || "Unable to save this text.");
+      }
+      setNotice({ type: "success", text: "Changes saved." });
+    } catch (error) {
+      setNotice({ type: "error", text: getErrorMessage(error) });
+    } finally {
+      setSavingKey(null);
+    }
   }
 
-  function saveEvent(id: number) {
-    const titleInput: any = document.getElementById("event-title-" + id);
-    const statusInput: any = document.getElementById("event-status-" + id);
-    axios
-      .put("/api/events", { id: id, locale: locale, title: titleInput.value, status: statusInput.value })
-      .then(() => {
-        alert("Saved!");
-        window.location.reload();
+  async function saveEvent(event: DashboardEvent) {
+    const key = "event-" + event.id;
+    setSavingKey(key);
+    setNotice(null);
+
+    try {
+      const response = await axios.put<{ success: boolean; error?: string }>("/api/events", {
+        id: event.id,
+        locale,
+        title: event.title,
+        status: event.status,
       });
+      if (!response.data.success) {
+        throw new Error(response.data.error || "Unable to save this event.");
+      }
+      setNotice({ type: "success", text: "Event changes saved." });
+    } catch (error) {
+      setNotice({ type: "error", text: getErrorMessage(error) });
+    } finally {
+      setSavingKey(null);
+    }
   }
 
   return (
-    <div className="dashboard">
-      <a href="/en">back to site</a>
-      <div className="dashboard-title">Dashboard</div>
+    <main className="dashboard">
+      <div className="dashboard-shell">
+        <header className="dashboard-header">
+          <a className="dashboard-logo" href={"/" + locale} aria-label="Back to Prowem">
+            <img src="/images/header/Logo%20w%20text%20H%201.png" alt="Prowem" />
+          </a>
+          <a className="dashboard-back" href={"/" + locale}>
+            <span aria-hidden="true">←</span> Back to site
+          </a>
+        </header>
 
-      <div className="dashboard-box">
-        <b>Language</b>
-        <br />
-        <select value={locale} onChange={(e) => setLocale(e.target.value)}>
-          <option value="en">English</option>
-          <option value="de">Deutsch</option>
-          <option value="ar">Arabic</option>
-        </select>
-      </div>
-
-      <div className="dashboard-box">
-        <b>Hero section</b>
-        <br />
-        <input
-          type="text"
-          placeholder="Title"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          onPaste={(e) => e.preventDefault()}
-        />
-        <div className="dashboard-btn" onClick={() => saveText("hero.title", title)}>
-          Save
-        </div>
-        <br />
-        <textarea placeholder="Subtitle" value={subtitle} onChange={(e) => setSubtitle(e.target.value)}></textarea>
-        <div className="dashboard-btn" onClick={() => saveText("hero.subtitle", subtitle)}>
-          Save
-        </div>
-      </div>
-
-      <div className="dashboard-box">
-        <b>Events</b>
-        <br />
-        {events.map((ev: any) => (
-          <div className="dashboard-row" key={ev.id + "-" + locale}>
-            <input type="text" id={"event-title-" + ev.id} defaultValue={ev.title} placeholder="Event title" />
-            <select id={"event-status-" + ev.id} defaultValue={ev.status}>
-              <option value="upcoming">upcoming</option>
-              <option value="live">live</option>
-              <option value="completed">completed</option>
-            </select>
-            <div className="dashboard-btn" onClick={() => saveEvent(ev.id)}>
-              Save
-            </div>
+        <div className="dashboard-intro">
+          <div>
+            <p className="dashboard-eyebrow">PROWEM / CONTENT</p>
+            <h1 className="dashboard-title">Landing dashboard</h1>
+            <p className="dashboard-description">Manage landing page content and event details.</p>
           </div>
-        ))}
+          <label className="dashboard-language">
+            <span>Language</span>
+            <select
+              value={locale}
+              onChange={(event) => setLocale(event.target.value as DashboardLocale)}
+            >
+              <option value="en">English</option>
+              <option value="de">Deutsch</option>
+              <option value="ar">Arabic</option>
+            </select>
+          </label>
+        </div>
+
+        {notice && (
+          <p className={"dashboard-notice dashboard-notice--" + notice.type} role="status">
+            {notice.text}
+          </p>
+        )}
+
+        <section className="dashboard-panel" aria-labelledby="hero-panel-title">
+          <div className="dashboard-panel-heading">
+            <div>
+              <p className="dashboard-section-kicker">01 / INTRODUCTION</p>
+              <h2 id="hero-panel-title">Hero section</h2>
+            </div>
+            <span className="dashboard-locale-chip">{locale.toUpperCase()}</span>
+          </div>
+
+          {isLoading ? (
+            <p className="dashboard-loading">Loading page content...</p>
+          ) : (
+            <div className="dashboard-hero-fields">
+              <form
+                className="dashboard-field"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  void saveText("hero.title", title);
+                }}
+              >
+                <label htmlFor="hero-title">Title</label>
+                <input
+                  id="hero-title"
+                  value={title}
+                  onChange={(event) => setTitle(event.target.value)}
+                  placeholder="Hero title"
+                />
+                <button className="dashboard-save" disabled={savingKey === "hero.title"}>
+                  {savingKey === "hero.title" ? "Saving..." : "Save title"}
+                </button>
+              </form>
+
+              <form
+                className="dashboard-field dashboard-field--wide"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  void saveText("hero.subtitle", subtitle);
+                }}
+              >
+                <label htmlFor="hero-subtitle">Subtitle</label>
+                <textarea
+                  id="hero-subtitle"
+                  value={subtitle}
+                  onChange={(event) => setSubtitle(event.target.value)}
+                  rows={3}
+                  placeholder="Hero subtitle"
+                />
+                <button className="dashboard-save" disabled={savingKey === "hero.subtitle"}>
+                  {savingKey === "hero.subtitle" ? "Saving..." : "Save subtitle"}
+                </button>
+              </form>
+            </div>
+          )}
+        </section>
+
+        <section className="dashboard-panel" aria-labelledby="events-panel-title">
+          <div className="dashboard-panel-heading">
+            <div>
+              <p className="dashboard-section-kicker">02 / EVENTS</p>
+              <h2 id="events-panel-title">Event listings</h2>
+            </div>
+            <span className="dashboard-count">{events.length} events</span>
+          </div>
+
+          {isLoading ? (
+            <p className="dashboard-loading">Loading events...</p>
+          ) : (
+            <div className="dashboard-events">
+              {events.map((event) => (
+                <article className="dashboard-event" key={event.id}>
+                  <span className="dashboard-event-id">
+                    {String(event.id).padStart(2, "0")}
+                  </span>
+                  <label className="dashboard-event-title">
+                    <span>Event title</span>
+                    <input
+                      value={event.title}
+                      onChange={(change) =>
+                        setEvents((currentEvents) =>
+                          currentEvents.map((current) =>
+                            current.id === event.id
+                              ? { ...current, title: change.target.value }
+                              : current
+                          )
+                        )
+                      }
+                    />
+                  </label>
+                  <label className="dashboard-event-status">
+                    <span>Status</span>
+                    <select
+                      value={event.status}
+                      onChange={(change) =>
+                        setEvents((currentEvents) =>
+                          currentEvents.map((current) =>
+                            current.id === event.id
+                              ? { ...current, status: change.target.value as EventStatus }
+                              : current
+                          )
+                        )
+                      }
+                    >
+                      <option value="upcoming">Upcoming</option>
+                      <option value="live">Live</option>
+                      <option value="completed">Completed</option>
+                    </select>
+                  </label>
+                  <button
+                    className="dashboard-save"
+                    disabled={savingKey === "event-" + event.id}
+                    onClick={() => void saveEvent(event)}
+                  >
+                    {savingKey === "event-" + event.id ? "Saving..." : "Save event"}
+                  </button>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
       </div>
-    </div>
+    </main>
   );
 }
