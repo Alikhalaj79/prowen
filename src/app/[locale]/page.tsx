@@ -2,7 +2,7 @@ import Header from "@/components/header/Header";
 import Hero from "@/components/hero/Hero";
 import Partners from "@/components/partners/Partners";
 import Services from "@/components/services/Services";
-import Paperwork from "@/components/Paperwork";
+import Paperwork from "@/components/paperwork/Paperwork";
 import Events from "@/components/Events";
 import Organized from "@/components/Organized";
 import Stats from "@/components/Stats";
@@ -21,7 +21,7 @@ export default async function Page(props: any) {
       <Hero locale={locale} />
       <Partners locale={locale} />
       <Services locale={locale} />
-      <Paperwork />
+      <Paperwork locale={locale} />
       <Events locale={locale} status={searchParams.status} />
       <Organized locale={locale} />
       <Stats locale={locale} />
