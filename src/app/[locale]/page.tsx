@@ -1,14 +1,14 @@
 import Header from "@/components/header/Header";
 import Hero from "@/components/hero/Hero";
-import Partners from "@/components/Partners";
-import Services from "@/components/Services";
-import Paperwork from "@/components/Paperwork";
-import Events from "@/components/Events";
-import Organized from "@/components/Organized";
-import Stats from "@/components/Stats";
+import Partners from "@/components/partners/Partners";
+import Services from "@/components/services/Services";
+import Paperwork from "@/components/paperwork/Paperwork";
+import Events from "@/components/events/Events";
+import Organized from "@/components/organized/Organized";
+import Stats from "@/components/stats/Stats";
 import Cta from "@/components/Cta";
 import Faq from "@/components/Faq";
-import Footer from "@/components/Footer";
+import Footer from "@/components/footer/Footer";
 
 export default async function Page(props: any) {
   const params = await props.params;
@@ -21,7 +21,7 @@ export default async function Page(props: any) {
       <Hero locale={locale} />
       <Partners locale={locale} />
       <Services locale={locale} />
-      <Paperwork />
+      <Paperwork locale={locale} />
       <Events locale={locale} status={searchParams.status} />
       <Organized locale={locale} />
       <Stats locale={locale} />

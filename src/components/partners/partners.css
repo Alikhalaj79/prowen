@@ -1,0 +1,108 @@
+.partners {
+  overflow: hidden;
+  padding: 40px 0 64px;
+  background: #080d13;
+}
+
+.partners-title {
+  width: calc(100% - 40px);
+  max-width: 1520px;
+  margin: 0 auto;
+  color: #ff6249;
+  font-family: "Bebas Neue", Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.partners-marquee {
+  width: 100%;
+  margin-top: 44px;
+  overflow: hidden;
+}
+
+.partners-track {
+  display: flex;
+  width: max-content;
+  animation: partners-loop 36s linear infinite;
+  will-change: transform;
+}
+
+.partners-set {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: clamp(80px, 11.7vw, 224px);
+  padding-inline: clamp(50px, 10.5vw, 200px);
+}
+
+.partner-logo {
+  display: block;
+  flex: 0 0 auto;
+  height: auto;
+  opacity: 0.72;
+  object-fit: contain;
+}
+
+.partner-logo--winter {
+  width: clamp(86px, 9vw, 172px);
+}
+
+.partner-logo--socca {
+  width: clamp(102px, 10.7vw, 205px);
+}
+
+.partner-logo--footbao {
+  width: clamp(146px, 15.24vw, 292px);
+}
+
+.partner-logo--summer {
+  width: clamp(88px, 9.2vw, 176px);
+}
+
+@keyframes partners-loop {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (max-width: 480px) {
+  .partners {
+    padding: 20px 0 44px;
+  }
+
+  .partners-title {
+    width: calc(100% - 54px);
+    font-size: 20px;
+  }
+
+  .partners-marquee {
+    margin-top: 26px;
+  }
+
+  .partners-set {
+    gap: 18px;
+    padding-inline: 28px;
+  }
+
+  .partner-logo--winter {
+    width: 100px;
+  }
+
+  .partner-logo--socca {
+    width: 110px;
+  }
+
+  .partner-logo--footbao {
+    width: 160px;
+  }
+
+  .partner-logo--summer {
+    width: 100px;
+  }
+
+  .partners-track {
+    animation-duration: 20s;
+  }
+}

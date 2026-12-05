@@ -1,5 +1,6 @@
 import EventCard from "./EventCard";
 import { openDb } from "@/lib/db";
+import "./events.css";
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:" + (process.env.PORT || 3000);
 
@@ -31,7 +32,7 @@ export default async function Events({ locale, status }: any) {
 
   return (
     <div className="events" id="events">
-      <h5 className="section-title" id="title">
+      <h5 className="events-title" id="title">
         {txt["events.title1"] || "events.title1"}{" "}
         <span className="orange">{txt["events.title2"] || "events.title2"}</span>
       </h5>
@@ -50,16 +51,21 @@ export default async function Events({ locale, status }: any) {
             {txt["events.filter.completed"] || "events.filter.completed"}
           </a>
         </div>
-        <a href="#" className="view-all">
-          {txt["events.view_all"] || "events.view_all"} →
-        </a>
       </div>
       <div className="event-list">
         {events.length == 0 && <p>{txt["events.empty"] || "events.empty"}</p>}
         {events.map((ev: any, index: number) => (
-          <EventCard key={index} event={ev} moreText={txt["events.more"] || "events.more"} />
+          <EventCard
+            key={index}
+            event={ev}
+            moreText={txt["events.more"] || "events.more"}
+            teamsText={txt["events.teams"] || ""}
+          />
         ))}
       </div>
+      <a href="#" className="events-view-all">
+        {txt["events.view_all"] || "events.view_all"} →
+      </a>
     </div>
   );
 }
