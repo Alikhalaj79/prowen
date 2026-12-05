@@ -56,30 +56,6 @@ p {
   border: none;
 }
 
-/* ---------- partners ---------- */
-
-.partners {
-  padding: 30px 0;
-}
-
-.partners-title {
-  font-size: 12px;
-  color: #ff6600;
-  text-transform: uppercase;
-}
-
-.partner {
-  display: inline-block;
-  width: 270px;
-  margin-right: 26px;
-  text-align: center;
-  font-size: 20px;
-  font-weight: bold;
-  color: #444;
-  border: 1px solid #222;
-  padding: 20px 0;
-}
-
 /* ---------- section titles ---------- */
 
 .section-title {
@@ -555,17 +531,6 @@ p {
   #wrapper {
     width: 100%;
     padding-top: 60px;
-  }
-
-  .partners {
-    padding-left: 14px;
-  }
-
-  .partner {
-    width: 150px;
-    margin-right: 8px;
-    margin-bottom: 8px;
-    font-size: 14px;
   }
 
   .section-title {
