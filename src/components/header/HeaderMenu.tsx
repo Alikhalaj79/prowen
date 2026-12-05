@@ -16,7 +16,7 @@ export default function HeaderMenu({
   const drawer = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 1024px)");
+    const desktop = window.matchMedia("(min-width: 883px)");
     function closeOnDesktop() {
       if (desktop.matches) drawer.current?.close();
     }

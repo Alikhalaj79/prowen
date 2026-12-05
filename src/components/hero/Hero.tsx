@@ -3,20 +3,23 @@
 import { useEffect, useState } from "react";
 import { useContent, t } from "@/lib/api";
 import { useIsMobile } from "@/lib/useIsMobile";
+import "./hero.css";
 
-const icons = ["🏆", "🎥", "📱", "⚽"];
+const icons = [
+  "/images/hearo/desktop/cup.png",
+  "/images/hearo/desktop/video.png",
+  "/images/hearo/desktop/Mobile%203.png",
+  "/images/hearo/desktop/Club.png",
+];
 
 export default function Hero({ locale }: any) {
   const content = useContent(locale);
   const isMobile = useIsMobile();
   const [liveCount, setLiveCount] = useState(0);
 
-  // parallax effect for the picture
   useEffect(() => {
-    // jquery crashes on the server so it has to be loaded here
     const $ = require("jquery");
 
-    // how many events are live right now
     $.ajax({
       url: "/api/events?locale=" + locale + "&status=live",
       async: false,
@@ -27,7 +30,7 @@ export default function Hero({ locale }: any) {
 
     $(window).on("scroll", function () {
       const y: any = $(window).scrollTop();
-      $(".hero-scene").css("background-position", "center " + y * 0.4 + "px");
+      $(".hero").css("background-position-y", y * 0.4 + "px");
       if (y > 50) {
         $("#header").css("box-shadow", "0 2px 10px rgba(255,102,0,0.5)");
       } else {
@@ -50,7 +53,8 @@ export default function Hero({ locale }: any) {
           <div className="hero-features">
             {[1, 2, 3, 4].map((i) => (
               <div className="hero-feature" key={Math.random()}>
-                <span>{icons[i - 1]}</span> {t(content, "hero.feature." + i)}
+                <img src={icons[i - 1]} />
+                <span>{t(content, "hero.feature." + i)}</span>
               </div>
             ))}
           </div>
@@ -69,11 +73,7 @@ export default function Hero({ locale }: any) {
             </a>
           </div>
         </div>
-        <div className="hero-right">
-          <img src="/images/hero-cards.png" />
-        </div>
       </div>
-      <div className="hero-scene" style={{ backgroundImage: "url(/images/hero-scene.png)" }}></div>
     </div>
   );
 }

@@ -91,7 +91,7 @@
   display: none;
 }
 
-@media (width < 1024px) {
+@media (width < 883px) {
   #header {
     height: 60px;
   }

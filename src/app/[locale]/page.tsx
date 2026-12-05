@@ -1,5 +1,5 @@
 import Header from "@/components/header/Header";
-import Hero from "@/components/Hero";
+import Hero from "@/components/hero/Hero";
 import Partners from "@/components/Partners";
 import Services from "@/components/Services";
 import Paperwork from "@/components/Paperwork";
