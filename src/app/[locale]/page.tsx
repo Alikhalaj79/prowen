@@ -5,7 +5,7 @@ import Services from "@/components/services/Services";
 import Paperwork from "@/components/paperwork/Paperwork";
 import Events from "@/components/events/Events";
 import Organized from "@/components/organized/Organized";
-import Stats from "@/components/Stats";
+import Stats from "@/components/stats/Stats";
 import Cta from "@/components/Cta";
 import Faq from "@/components/Faq";
 import Footer from "@/components/Footer";
