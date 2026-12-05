@@ -1,0 +1,301 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap");
+
+.hero {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  width: min(100vw, 1916px);
+  max-width: 1916px;
+  aspect-ratio: 1916 / 1001;
+  min-height: 620px;
+  margin-top: -96px;
+  padding-top: 96px;
+  overflow: hidden;
+  background-color: #06090d;
+  background-image: url("/images/hearo/desktop/ChatGPT%20Image%20Jun%206,%202026,%2005_06_47%20PM%201.png");
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+  color: #fff;
+  text-align: left;
+}
+
+.hero-top {
+  width: calc(100% - 40px);
+  max-width: 1520px;
+  margin: 0 auto;
+}
+
+.hero-left {
+  width: min(580px, 48%);
+  padding-top: clamp(48px, 4.5vw, 76px);
+}
+
+.hero-live {
+  display: none;
+}
+
+.hero-title {
+  color: #fff;
+  font-family: "Bebas Neue", Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: clamp(56px, 4.6vw, 88px);
+  font-weight: 400;
+  line-height: 0.96;
+  text-transform: uppercase;
+}
+
+.hero-title .orange {
+  color: #ff6249 !important;
+}
+
+.hero-sub {
+  width: min(430px, 100%);
+  margin: 24px 0 0;
+  color: #c8c8c8;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.hero-features {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  width: min(100%, 540px);
+  margin-top: clamp(36px, 3vw, 58px);
+}
+
+.hero-feature {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding-inline: 6px;
+  border-inline-end: 1px solid rgb(255 255 255 / 28%);
+  color: #c8c8c8;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.hero-feature:first-child {
+  padding-inline-start: 0;
+}
+
+.hero-feature:last-child {
+  padding-inline-end: 0;
+  border-inline-end: 0;
+}
+
+.hero-feature img {
+  display: block;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.hero-feature span {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  margin-top: clamp(48px, 4vw, 76px);
+}
+
+.hero .btn-orange {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 230px;
+  height: 48px;
+  box-sizing: border-box;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 24px;
+  background: #ff6249;
+  color: #080b0f;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hero .link-white {
+  margin: 0;
+  color: #fff;
+  font-size: 14px;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.hero:dir(rtl) .hero-left {
+  text-align: right;
+}
+
+@media (min-width: 883px) and (max-width: 1200px) {
+  .hero {
+    min-height: 640px;
+    background-position: left top;
+  }
+
+  .hero-left {
+    width: min(520px, 56%);
+    padding-top: 64px;
+  }
+
+  .hero-title {
+    font-size: clamp(56px, 6vw, 72px);
+  }
+}
+
+@media (min-width: 769px) and (max-width: 882px) {
+  .hero {
+    aspect-ratio: auto;
+    min-height: 680px;
+    background-position: left top;
+    background-size: auto 100%;
+  }
+
+  .hero-top {
+    width: calc(100% - 48px);
+  }
+
+  .hero-left {
+    width: min(440px, 62%);
+    padding-top: 72px;
+  }
+
+  .hero-title {
+    font-size: clamp(48px, 6vw, 58px);
+  }
+
+  .hero-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 0;
+    max-width: 440px;
+  }
+
+  .hero-feature:nth-child(even) {
+    padding-inline-end: 0;
+    border-inline-end: 0;
+  }
+}
+
+@media (max-width: 882px) {
+  .hero {
+    margin-top: -60px;
+    padding-top: 60px;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .hero {
+    aspect-ratio: auto;
+    min-height: 680px;
+    background-position: left top;
+    background-size: auto 100%;
+  }
+
+  .hero-top {
+    width: calc(100% - 40px);
+  }
+
+  .hero-left {
+    width: min(420px, 88%);
+    padding-top: 76px;
+  }
+
+  .hero-title {
+    font-size: clamp(40px, 7vw, 54px);
+  }
+
+  .hero-sub {
+    font-size: 14px;
+  }
+
+  .hero-features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 0;
+    max-width: 360px;
+  }
+
+  .hero-feature {
+    min-width: 0;
+    font-size: 11px;
+  }
+
+  .hero-feature:nth-child(even) {
+    padding-inline-end: 0;
+    border-inline-end: 0;
+  }
+
+  .hero-feature img {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .hero-buttons {
+    gap: 24px;
+    margin-top: 36px;
+  }
+
+  .hero .btn-orange {
+    width: 190px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    aspect-ratio: 400 / 668;
+    min-height: 640px;
+    padding-top: 60px;
+    background-image: url("/images/hearo/mobile/Mobile%20Hero%20BG%201.png");
+    background-position: center top;
+    background-size: cover;
+    text-align: center;
+  }
+
+  .hero-top {
+    width: calc(100% - 32px);
+  }
+
+  .hero-left {
+    width: 100%;
+    padding-top: 0;
+  }
+
+  .hero-title {
+    font-size: clamp(36px, 10vw, 42px);
+    line-height: 1.15;
+  }
+
+  .hero-sub {
+    width: min(350px, 100%);
+    margin: 20px auto 0;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .hero-features,
+  .hero .link-white {
+    display: none;
+  }
+
+  .hero-buttons {
+    margin-top: 24px;
+  }
+
+  .hero .btn-orange {
+    width: 100%;
+    height: 42px;
+    font-size: 14px;
+  }
+}

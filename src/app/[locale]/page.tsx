@@ -1,5 +1,5 @@
-import Header from "@/components/Header";
-import Hero from "@/components/Hero";
+import Header from "@/components/header/Header";
+import Hero from "@/components/hero/Hero";
 import Partners from "@/components/Partners";
 import Services from "@/components/Services";
 import Paperwork from "@/components/Paperwork";
@@ -16,8 +16,8 @@ export default async function Page(props: any) {
   const locale = params.locale;
 
   return (
-    <div id="wrapper">
-      <Header locale={locale} menu={searchParams.menu} />
+    <div id="wrapper" lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
+      <Header locale={locale} />
       <Hero locale={locale} />
       <Partners locale={locale} />
       <Services locale={locale} />
