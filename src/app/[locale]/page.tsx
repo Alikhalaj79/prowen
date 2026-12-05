@@ -8,7 +8,7 @@ import Organized from "@/components/organized/Organized";
 import Stats from "@/components/stats/Stats";
 import Cta from "@/components/Cta";
 import Faq from "@/components/Faq";
-import Footer from "@/components/Footer";
+import Footer from "@/components/footer/Footer";
 
 export default async function Page(props: any) {
   const params = await props.params;
