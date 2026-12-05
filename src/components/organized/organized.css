@@ -1,0 +1,273 @@
+.organized {
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+  width: min(100%, 1916px);
+  min-height: 760px;
+  aspect-ratio: 1916 / 1200;
+  margin: 60px auto 0;
+  padding: clamp(80px, 7.5vw, 145px) 24px 8%;
+  background: #080d13 url("/images/organized/desktop/ChatGPT%20Image%20Jul%205,%202026,%2008_36_22%20PM%201.png") center / cover no-repeat;
+  text-align: center;
+}
+
+.organized-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1520px;
+}
+
+.organized-title {
+  margin: 0;
+  color: #e8e9eb;
+  font-family: "Bebas Neue", Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: clamp(42px, 4vw, 64px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.organized-title-main,
+.organized-title-accent {
+  display: block;
+}
+
+.organized-title-accent {
+  position: relative;
+  color: #ff6249 !important;
+}
+
+.organized-title-accent::before,
+.organized-title-accent::after {
+  position: absolute;
+  top: 50%;
+  width: 132px;
+  height: 36px;
+  transform: translateY(-50%);
+  background: url("/images/organized/Group%2046.png") center / contain no-repeat;
+  content: "";
+}
+
+.organized-title-accent::before {
+  inset-inline-end: calc(100% + 24px);
+}
+
+.organized-title-accent::after {
+  inset-inline-start: calc(100% + 24px);
+}
+
+.organized-subtitle {
+  max-width: 720px;
+  margin: 22px 0 0;
+  color: #c1c4c8;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.organized-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  width: 100%;
+  max-width: 1120px;
+  margin: auto 0 0;
+}
+
+.organized-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 16px 18px;
+  border: 1px solid #a93c31;
+  border-radius: 17px;
+  background: rgb(12 18 24 / 82%);
+  text-align: start;
+  backdrop-filter: blur(7px);
+}
+
+.organized-icon {
+  display: block;
+  width: 76px;
+  height: 76px;
+  flex: 0 0 76px;
+  object-fit: contain;
+}
+
+.organized-card-copy {
+  min-width: 0;
+}
+
+.organized-card h2 {
+  margin: 0 0 8px;
+  color: #f0f1f3;
+  font-family: "Bebas Neue", Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.organized-card p {
+  margin: 0;
+  color: #b7bbc0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.organized-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 210px;
+  box-sizing: border-box;
+  margin-top: 20px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  background: #ff6249;
+  color: #101317;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.organized-cta span {
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.organized-cta:hover {
+  background: #ff7967;
+}
+
+@media (max-width: 882px) {
+  .organized {
+    min-height: 0;
+    aspect-ratio: auto;
+    padding: 72px 28px 68px;
+  }
+
+  .organized-title {
+    font-size: clamp(38px, 5vw, 54px);
+  }
+
+  .organized-cards {
+    gap: 14px;
+  }
+
+  .organized-card {
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .organized-icon {
+    width: 60px;
+    height: 60px;
+    flex-basis: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .organized {
+    margin-top: 40px;
+    padding: 72px 28px 68px;
+  }
+
+  .organized-content {
+    max-width: 420px;
+  }
+
+  .organized-title {
+    font-size: clamp(30px, 8vw, 36px);
+    line-height: 1.04;
+  }
+
+  .organized-title-main,
+  .organized-title-accent {
+    display: inline;
+  }
+
+  .organized-title-accent {
+    margin-inline-start: 0.2em;
+  }
+
+  .organized-title-accent::before,
+  .organized-title-accent::after {
+    display: none;
+  }
+
+  .organized-subtitle {
+    margin-top: 14px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .organized-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    max-width: 520px;
+    margin: 34px 0 0;
+  }
+
+  .organized-card {
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 14px;
+    background: rgb(12 18 24 / 88%);
+    backdrop-filter: none;
+  }
+
+  .organized-icon {
+    width: 52px;
+    height: 52px;
+    flex-basis: 52px;
+  }
+
+  .organized-card h2 {
+    margin-bottom: 4px;
+    font-size: 17px;
+  }
+
+  .organized-card p {
+    font-size: 10px;
+    line-height: 1.35;
+  }
+
+  .organized-cta {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px 20px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .organized {
+    min-height: 680px;
+    aspect-ratio: 400 / 711;
+    padding: 50px 18px 18%;
+    background-image: url("/images/organized/mobile/Mobile%20Hero%20BG%201%20(1).png");
+    background-position: center;
+  }
+
+  .organized-title {
+    max-width: 290px;
+    margin-inline: auto;
+    font-size: 30px;
+  }
+
+  .organized-cards {
+    margin-top: 16px;
+  }
+
+  .organized-cta {
+    margin-top: auto;
+  }
+}

@@ -4,7 +4,7 @@ import Partners from "@/components/partners/Partners";
 import Services from "@/components/services/Services";
 import Paperwork from "@/components/paperwork/Paperwork";
 import Events from "@/components/events/Events";
-import Organized from "@/components/Organized";
+import Organized from "@/components/organized/Organized";
 import Stats from "@/components/Stats";
 import Cta from "@/components/Cta";
 import Faq from "@/components/Faq";
